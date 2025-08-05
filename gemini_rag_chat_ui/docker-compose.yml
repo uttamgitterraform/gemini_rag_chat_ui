@@ -1,0 +1,22 @@
+version: '3'
+
+services:
+  backend:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./docs:/app/docs
+
+  frontend:
+    image: python:3.10-slim
+    working_dir: /frontend
+    command: ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    volumes:
+      - .:/frontend
+    ports:
+      - "8501:8501"
+    depends_on:
+      - backend
